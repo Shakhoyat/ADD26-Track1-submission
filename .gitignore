@@ -1,0 +1,10 @@
+checkpoints/*
+!checkpoints/.gitkeep
+data/
+experiments/
+systems/
+submissions/
+external/
+work_*/
+__pycache__/
+*.pyc
