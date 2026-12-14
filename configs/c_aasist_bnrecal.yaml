@@ -1,0 +1,7 @@
+# AASIST on the raw waveform, weight EMA, auxiliary voice-quality head, BatchNorm recalibration of the EMA weights on training batches.
+seed: 0
+data: {train: data/manifests/train.csv, val: data/manifests/dev.csv, crop_sec: 4.0, loudness_norm: true}
+aug: {}
+model: {type: aasist}
+train: {eval_batch: 16, epochs: 40, batch_size: 24, optimizer: adam, lr: 0.0001, wd: 0.0001, warmup_epochs: 1, min_lr_ratio: 0.05, balanced: true, num_workers: 10, eval_every: 1, label_smoothing: 0.0, ema: 0.999, sam: null, bn_recal: 50}
+aux: {weight: 0.1, features: [f0_st_mean, f0_st_std, f0_st_p90, f0_delta_abs, jit_local, shim_local, hnr_mean, cpp, F1_mean, F2_mean, F3_mean, Fdisp_mean, F1_over_f0, Fdisp_over_f0, tilt_alpha_db, tilt_hf_db, rate_peaks_per_voiced_s, var_f0_seg]}

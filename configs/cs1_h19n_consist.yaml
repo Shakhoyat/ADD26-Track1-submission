@@ -1,0 +1,8 @@
+# ECAPA, log-mel + 0-500 Hz spectrogram; clean/synthetic-singing paired views with a consistency loss.
+data: {train: data/manifests/train.csv, val: data/manifests/dev.csv, crop_sec: 2.0, loudness_norm: true}
+aug: {psing_bank: data/cache/psing, psing_p: 0.001, pitch_p: 0.5, pitch_cents: 400, tempo_p: 0.2, codec_p: 0.2}
+frontend: {type: multi, streams: [{type: logmel, n_mels: 80}, {type: linspec, win_ms: 128, n_fft: 2048, max_bins: 65}]}
+model: {type: ecapa, channels: 512, emb_dim: 192, dropout: 0.5}
+specaug: {freq_mask: 8, time_mask: 10, n_freq: 2, n_time: 2}
+train: {epochs: 40, batch_size: 32, optimizer: adam, lr: 0.001, wd: 0.0001, warmup_epochs: 1, min_lr_ratio: 0.01, balanced: true, num_workers: 10, eval_every: 1, label_smoothing: 0.0, ema: 0.999, sam: null}
+consist: {weight: 1.0}

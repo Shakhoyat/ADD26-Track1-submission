@@ -1,0 +1,9 @@
+# MAE-CQT fine-tuning: 6-layer Conformer2D on log-mel + CQT, initialised from our own MAE encoder (--init).
+data: {train: data/manifests/train.csv, val: data/manifests/dev.csv, crop_sec: 2.0, loudness_norm: true}
+aug: {pitch_p: 0.5, pitch_cents: 400, tempo_p: 0.2, codec_p: 0.2, mixup_p: 0.3, mixup_alpha: 0.4}
+frontend: {type: multi, streams: [{type: logmel, n_mels: 80}, {type: cqt, n_bins: 84, bins_per_octave: 12}]}
+model: {type: conformer2d, dim: 256, layers: 6, heads: 4, kernel_size: 15, emb_dim: 192, dropout: 0.4, mfa_layers: true}
+rfn: 0.5
+fms: {p: 0.4, alpha: 0.4}
+specaug: {freq_mask: 10, time_mask: 12, n_freq: 2, n_time: 2}
+train: {epochs: 35, batch_size: 32, optimizer: adamw, lr: 0.0003, wd: 0.001, warmup_epochs: 3, min_lr_ratio: 0.01, balanced: true, num_workers: 8, eval_every: 1, label_smoothing: 0.05, ema: 0.999, sam: null}

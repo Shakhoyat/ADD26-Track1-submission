@@ -1,0 +1,118 @@
+H5:
+  weight: 2
+  p1:
+  - 'notes: H5 C8c2 + pitch + codec seed'
+  f3:
+  - 'notes: final H5 seed'
+  p2:
+  - 'notes: reverse H5 seed'
+H3d:
+  p1:
+  - 'notes: H3d C11d + pitch seed'
+  f3:
+  - 'notes: final H3d seed'
+  p2:
+  - 'notes: reverse H3d seed'
+H5d:
+  p1:
+  - 'notes: H5d C11d + pitch + codec seed'
+  f3:
+  - 'notes: final H5d seed'
+  p2:
+  - 'notes: reverse H5d seed'
+C_aasist:
+  weight: 2
+  p1:
+  - experiments/v74/scores/val_last.csv
+  - 'notes: C AASIST bnrecal seed'
+  f3:
+  - 'notes: final C AASIST bnrecal seed'
+  p2:
+  - 'notes: reverse C AASIST bnrecal seed'
+B_f0_ecapa:
+  p1:
+  - experiments/v59/scores/val_last.csv
+  f3:
+  - 'notes: final B F0 ECAPA seed'
+  p2:
+  - 'notes: reverse B F0 ECAPA seed'
+H5f0:
+  p1:
+  - 'notes: H5f0 F0 ECAPA + pitch + codec seed'
+  f3:
+  - 'notes: final H5f0 seed'
+  p2:
+  - 'notes: reverse H5f0 seed'
+F_smile_gbm:
+  weight: 2
+  p1:
+  - experiments/v63/scores/dev_smile_gbm.csv
+  p2:
+  - experiments/v63/scores/train_smile_gbm.csv
+  eval_scores: systems/eval/handcrafted/smile_gbm_f3.csv
+F1a:
+  p1:
+  - 'notes: F1a F0 sub1000 seed'
+  f3:
+  - 'notes: final F1a F0 sub1000 seed'
+F1b:
+  p1:
+  - 'notes: F1b CQT ECAPA seed'
+  f3:
+  - 'notes: final F1b CQT ECAPA seed'
+  p2:
+  - 'notes: reverse F1b CQT ECAPA seed'
+H19:
+  p1:
+  - 'notes: H19 mel+F0sub dual-stream seed'
+  f3:
+  - 'notes: final H19 mel+F0sub dual-stream seed'
+H19q:
+  p1:
+  - 'notes: H19q mel+CQT dual-stream seed'
+  f3:
+  - 'notes: final H19q mel+CQT dual-stream seed'
+H19n:
+  p1:
+  - 'notes: H19n H19 no aux seed'
+  f3:
+  - 'notes: final H19n H19 no aux seed'
+  p2:
+  - 'notes: reverse H19n seed'
+R5rfn:
+  p1:
+  - 'notes: R5rfn H5 RFN input norm seed'
+  f3:
+  - 'notes: final R5rfn seed'
+  p2:
+  - 'notes: reverse R5rfn seed'
+H20e:
+  p1:
+  - 'notes: H20e mel+highenv seed'
+  f3:
+  - 'notes: final H20e mel+highenv seed'
+RF_F1a:
+  p1:
+  - 'notes: RF F1a sub1000 +RFN seed'
+  f3:
+  - 'notes: final RF_F1a seed'
+RF_F1b:
+  p1:
+  - 'notes: RF F1b CQT +RFN seed'
+  f3:
+  - 'notes: final RF_F1b seed'
+CS1:
+  p1:
+  - 'notes: CS1f H19n consist w1 seed'
+  f3:
+  - 'notes: final CS1 seed'
+CS1m:
+  p1:
+  - 'notes: CS1m H19n consist+music seed'
+  f3:
+  - 'notes: final CS1m seed'
+S9m:
+  p1:
+  - 'notes: S9m H5+psbank0.5+music seed'
+  f3:
+  - 'notes: final S9m seed'

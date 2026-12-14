@@ -1,0 +1,8 @@
+# ECAPA on log-mel with synthetic-singing (PSOLA bank, p 0.5) and music-under-singing augmentation.
+data: {train: data/manifests/train.csv, val: data/manifests/dev.csv, crop_sec: 2.0, loudness_norm: true}
+aug: {psing_bank: data/cache/psing, psing_p: 0.5, pitch_p: 0.5, pitch_cents: 400, tempo_p: 0.2, codec_p: 0.2, sung_music_p: 0.8, sung_music2_p: 0.3, sung_music_snr: [-3, 10], sung_music_banks: [data/cache/ext_noise_v2, data/cache/ext_music_mn]}
+frontend: {type: logmel, n_mels: 80}
+model: {type: ecapa, channels: 512, emb_dim: 192, dropout: 0.5}
+specaug: {freq_mask: 8, time_mask: 10, n_freq: 2, n_time: 2}
+train: {epochs: 40, batch_size: 32, optimizer: adam, lr: 0.001, wd: 0.0001, warmup_epochs: 1, min_lr_ratio: 0.01, balanced: true, num_workers: 10, eval_every: 1, label_smoothing: 0.0, ema: 0.999, sam: null}
+aux: {weight: 0.1, features: [f0_st_mean, f0_st_std, f0_st_p90, f0_delta_abs, jit_local, shim_local, hnr_mean, cpp, F1_mean, F2_mean, F3_mean, Fdisp_mean, F1_over_f0, Fdisp_over_f0, tilt_alpha_db, tilt_hf_db, rate_peaks_per_voiced_s, var_f0_seg]}
